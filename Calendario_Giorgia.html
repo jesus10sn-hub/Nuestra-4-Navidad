@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d2c">
+<title>Nuestras 4 Navidad ❤️</title>
+<style>
+:root{--green:#173d2c;--green2:#24583d;--red:#9f3035;--red2:#bd4245;--gold:#e7c77c;--cream:#fff8e9;--ink:#263329}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#315d43,#102b20 70%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:bold}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.hero{text-align:center;padding:28px 14px 18px}
+.kicker{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font:12px Arial,sans-serif}
+h1{font-size:clamp(30px,7vw,54px);color:var(--gold);margin:10px 0;text-shadow:0 3px 14px #0008}
+.subtitle{font-size:18px;margin:8px auto;max-width:680px;line-height:1.5}
+.signature{color:var(--gold);font-style:italic;margin-top:18px}
+.panel{background:#fff9ed;color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0005;margin:18px 0}
+.toprow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gold{background:var(--gold);color:#382a13}.red{background:var(--red);color:white}.green{background:var(--green2);color:white}.soft{background:#eee4d0;color:#403725}
+.countdown{font: bold 22px Arial,sans-serif;color:var(--gold);text-align:center;margin:12px}
+.small{text-align:center;font:13px Arial,sans-serif;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.door{min-height:112px;background:linear-gradient(145deg,#bd4245,#84262d);border:2px solid var(--gold);color:#fff7df;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 12px #0004;transition:.2s}
+.door:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.1)}
+.door:disabled{background:linear-gradient(145deg,#555e50,#354538);border-color:#89917a;color:#c6c7b8;cursor:not-allowed}
+.door .num{font:bold 28px Arial}.door .ico{font-size:24px}.door .state{font:11px Arial,sans-serif}
+.hidden{display:none!important}
+label{display:block;font:bold 14px Arial,sans-serif;margin:12px 0 5px}
+input[type=text],input[type=password],textarea,select{width:100%;padding:11px;border:1px solid #c9bda7;border-radius:10px;background:white;color:#222}
+textarea{min-height:105px;resize:vertical}
+input[type=file]{width:100%;margin:7px 0}
+.note{font:13px/1.5 Arial,sans-serif;color:#625b4d}
+.modal{position:fixed;inset:0;background:#07160fdc;display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.modalbox{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:20px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}
+.modalbox h2{color:var(--red);margin-top:0}
+.preview{max-width:100%;max-height:340px;display:block;margin:12px auto;border-radius:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:#e9d8ae;font:12px Arial,sans-serif;padding:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:95px}.door .num{font-size:24px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="kicker">Un diciembre lleno de recuerdos</div>
+ <h1>Nuestras 4 Navidad ❤️</h1>
+ <div style="font-size:34px">🎄 ✨ 🎁 ✨ 🎄</div>
+ <p class="subtitle">Para Giorgia</p>
+ <p class="subtitle">Giorgia, preparé 24 días llenos de pequeños detalles para recordarte lo especial que eres para mí. Cada día encontrarás una sorpresa hecha con mucho cariño. ❤️</p>
+ <p class="signature">Con mucho amor, Jesús ❤️</p>
+</header>
+
+<section class="panel">
+ <div class="small">PRÓXIMA APERTURA · HORA DE PERÚ (UTC−5)</div>
+ <div id="countdown" class="countdown">Calculando…</div>
+ <div class="small" id="dateInfo">Los regalos se habilitan a las 00:00 del día correspondiente.</div>
+</section>
+
+<div class="toprow">
+ <button class="gold" id="adminBtn">⚙️ Editar calendario</button>
+ <button class="soft" id="musicBtn">▶ Música</button>
+ <button class="soft" id="refreshBtn">↻ Actualizar tiempo</button>
+</div>
+<p class="small">Elige un casillero para descubrirlo cuando llegue su día.</p>
+<div class="grid" id="calendar"></div>
+
+<section class="panel">
+ <h2 style="color:var(--red);margin-top:0">Un regalo hecho con cariño ❤️</h2>
+ <p class="note">Puedes preparar cada sorpresa desde “Editar calendario”. Las fotos, videos y audios se guardan en este navegador y dispositivo. Para que Giorgia vea exactamente los mismos archivos desde otro celular, más adelante habrá que publicar la página con almacenamiento compartido en internet.</p>
+</section>
+<footer>Hecho para Giorgia · Navidad 2026 ❤️</footer>
+</div>
+
+<div class="modal hidden" id="modal"><div class="modalbox" id="modalContent"></div></div>
+
+<script>
+const types = [
+"Fotografía","Carta o mensaje","Canción especial","Fotografía","Video o recuerdo","Carta o mensaje","Audio con mi voz","Fotografía","Cupón de regalo","Carta o mensaje","Canción especial","Fotografía","Video o recuerdo","Carta o mensaje","Audio con mi voz","Fotografía","Cupón de regalo","Carta o mensaje","Canción especial","Fotografía","Video o recuerdo","Carta o mensaje","Audio con mi voz","Sorpresa especial"
+];
+const icons=["📸","💌","🎵","📸","🎬","💌","🎤","📸","🎟️","💌","🎵","📸","🎬","💌","🎤","📸","🎟️","💌","🎵","📸","🎬","💌","🎤","🎁"];
+const DB_NAME="adviento_giorgia_db", STORE="surprises";
+let db, isAdmin=false, musicUrl=null, bgAudio=null;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"day"});req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function getDay(n){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(n);r.onsuccess=()=>resolve(r.result||{day:n,text:"",file:null,fileName:"",link:""});r.onerror=()=>reject(r.error)})}
+function saveDay(data){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).put(data);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function peruNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"America/Lima"}))}
+function unlockAt(day){return new Date(`2026-12-${String(day).padStart(2,"0")}T00:00:00-05:00`)}
+function unlocked(day){return Date.now()>=unlockAt(day).getTime()}
+function nextUnlock(){for(let d=1;d<=24;d++)if(!unlocked(d))return unlockAt(d);return null}
+function countdown(){const target=nextUnlock(),el=document.getElementById("countdown");if(!target){el.textContent="¡Los 24 regalos están disponibles! ❤️";document.getElementById("dateInfo").textContent="¡Feliz diciembre!";return}
+let ms=Math.max(0,target.getTime()-Date.now());let s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;el.textContent=`${d} días · ${h} h · ${m} min · ${s} s`;document.getElementById("dateInfo").textContent=`Próxima sorpresa: ${target.toLocaleDateString("es-PE",{day:"numeric",month:"long"})} a las 00:00.`}
+async function render(){const grid=document.getElementById("calendar");grid.innerHTML="";for(let d=1;d<=24;d++){const b=document.createElement("button");b.className="door";b.disabled=!unlocked(d);b.innerHTML=`<span class="ico">${unlocked(d)?icons[d-1]:"🔒"}</span><span class="num">${d}</span><span class="state">${unlocked(d)?"ABRIR":"BLOQUEADO"}</span>`;b.onclick=()=>openSurprise(d);grid.appendChild(b)}}
+function showModal(html){document.getElementById("modalContent").innerHTML=html;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+async function openSurprise(day){if(!unlocked(day))return;const data=await getDay(day);let media="";if(data.file){const url=URL.createObjectURL(data.file);if(data.file.type.startsWith("image/"))media=`<img class="preview" src="${url}">`;else if(data.file.type.startsWith("video/"))media=`<video class="preview" controls src="${url}"></video>`;else if(data.file.type.startsWith("audio/"))media=`<audio controls style="width:100%" src="${url}"></audio>`}
+let link=data.link?`<p><a href="${escapeHtml(data.link)}" target="_blank" rel="noopener">Abrir enlace de la sorpresa ↗</a></p>`:"";
+showModal(`<h2>${icons[day-1]} Día ${day}: ${types[day-1]}</h2><div style="white-space:pre-wrap;line-height:1.6">${escapeHtml(data.text||"Esta sorpresa todavía no está preparada. ❤️")}</div>${media}${link}<div class="actions"><button class="red" onclick="closeModal()">Cerrar</button></div>`)
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function admin(){showModal(`<h2>Panel de edición ❤️</h2><p class="note">Este modo de edición es local a este navegador. Configura una clave para evitar que alguien abra el panel por accidente. No es una protección segura de publicación web.</p><label>Clave de edición</label><input id="adminPass" type="password" placeholder="Crea tu clave de edición"><div class="actions"><button class="gold" onclick="enterAdmin()">Entrar / configurar</button><button class="soft" onclick="closeModal()">Cancelar</button></div>`)}
+async function enterAdmin(){const p=document.getElementById("adminPass").value;if(!p){alert("Escribe una clave.");return}const saved=localStorage.getItem("giorgia_admin_hash");const hash=await digest(p);if(saved&&saved!==hash){alert("La clave no coincide.");return}if(!saved)localStorage.setItem("giorgia_admin_hash",hash);isAdmin=true;editList()}
+async function editList(){let html=`<h2>Editar los 24 casilleros</h2><p class="note">Elige un día para añadir su foto, video, audio, mensaje o enlace. Los archivos se guardan en este navegador.</p><div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:0">`;for(let d=1;d<=24;d++)html+=`<button class="soft" onclick="editDay(${d})">${d} · ${icons[d-1]}</button>`;html+=`</div><div class="actions"><button class="soft" onclick="closeModal()">Cerrar panel</button></div>`;showModal(html)}
+async function editDay(day){const data=await getDay(day);showModal(`<h2>Editar día ${day} · ${types[day-1]}</h2><label>Tu mensaje, carta o descripción</label><textarea id="editText" placeholder="Escribe aquí tu sorpresa...">${escapeHtml(data.text||"")}</textarea><label>Subir foto, video o audio</label><input id="editFile" type="file" accept="image/*,video/*,audio/*"><p class="note">${data.fileName?"Archivo actual: "+escapeHtml(data.fileName):"Puedes dejarlo vacío si solo quieres escribir un mensaje."}</p><label>Enlace opcional (canción, video externo, etc.)</label><input id="editLink" type="text" value="${escapeHtml(data.link||"")}" placeholder="https://..."><div class="actions"><button class="gold" onclick="saveEdit(${day})">Guardar día ${day}</button><button class="soft" onclick="editList()">Volver</button></div>`)}
+async function saveEdit(day){const old=await getDay(day),f=document.getElementById("editFile").files[0];const data={day,text:document.getElementById("editText").value,link:document.getElementById("editLink").value.trim(),file:f||old.file||null,fileName:f?f.name:(old.fileName||"")};await saveDay(data);alert("¡Sorpresa guardada en este dispositivo!");editList()}
+async function digest(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+document.getElementById("adminBtn").onclick=admin;document.getElementById("refreshBtn").onclick=()=>{countdown();render()};document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.getElementById("musicBtn").onclick=()=>{if(bgAudio){if(bgAudio.paused)bgAudio.play();else bgAudio.pause();}else alert("Para añadir música, abre Editar calendario y coloca un enlace a tu canción en un día. La música de fondo se podrá configurar en la siguiente versión.");};
+(async()=>{try{await openDB();await render();countdown();setInterval(countdown,1000);setInterval(render,30000)}catch(e){alert("Tu navegador no permitió guardar los archivos. Prueba abrir este archivo en Chrome.")}})();
+</script>
+</body>
+</html>
